@@ -1,0 +1,840 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>بسكوتة | BASCOTA</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="min-h-screen pb-28 antialiased">
+
+  <!-- ==================== الهيدر العلوي (بستيل بسكوتة) ==================== -->
+  <header class="sticky top-0 z-40 cafe-header px-4 py-3 flex justify-between items-center">
+    
+    <!-- أزرار التنقل السريع (الرئيسية / المنيو) -->
+    <div class="flex items-center gap-1.5">
+      <button onclick="switchPage('home')" id="navHomeBtn" class="btn-dark text-[11px] px-3 py-1.5 rounded-lg">
+        الرئيسية
+      </button>
+      <button onclick="switchPage('menu')" id="navMenuBtn" class="btn-outline text-[11px] font-bold px-3 py-1.5 rounded-lg">
+        Menu
+      </button>
+    </div>
+
+    <!-- اللوجو في المنتصف (يرجع للصفحة الرئيسية) -->
+    <a href="#" onclick="switchPage('home'); return false;" class="flex flex-col items-center justify-center cursor-pointer hover:opacity-85 transition">
+      <span class="bascota-logo-ar">بسكوتة</span>
+      <span class="bascota-logo-en">BASCOTA</span>
+    </a>
+
+    <!-- أدوات التحكم (الطاولة + اللغة + الثيم + التشغيل) -->
+    <div class="flex items-center gap-1.5">
+      <span id="tableBadge" class="hidden px-2 py-1 rounded-lg text-[11px] font-bold text-white" style="background-color: var(--accent-olive);">
+        #--
+      </span>
+
+      <button onclick="toggleLang()" id="langToggleBtn" class="btn-outline text-[11px] font-extrabold px-2 py-1.5 rounded-lg">
+        EN
+      </button>
+
+      <button onclick="toggleTheme()" id="themeToggleBtn" aria-label="تغيير المظهر" class="btn-outline p-1.5 rounded-lg">
+        <svg id="sunIcon" class="w-4 h-4 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
+        <svg id="moonIcon" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg>
+      </button>
+
+      <button onclick="switchPage('staff')" id="modeSwitchBtn" class="btn-outline text-[11px] font-bold px-2.5 py-1.5 rounded-lg">
+        التشغيل
+      </button>
+    </div>
+  </header>
+
+  <!-- ==================== 1. الصفحة الرئيسية (MAIN PAGE - BASCOTA BRAND) ==================== -->
+  <section id="homeView" class="max-w-xl mx-auto p-4 space-y-8">
+    
+    <!-- بطاقة العرض الرئيسية (Hero Showcase) -->
+    <div class="cafe-card rounded-3xl overflow-hidden text-center pb-8 pt-6 px-5 space-y-5">
+      <div class="w-44 h-44 mx-auto rounded-full flex items-center justify-center p-4" style="background-color: var(--bg-elevated); border: 1px solid var(--border-color);">
+        <!-- رسمة تارت بسكوتة المميزة -->
+        <svg class="w-32 h-32" viewBox="0 0 120 120" fill="none">
+          <circle cx="60" cy="60" r="46" fill="#E59A24" fill-opacity="0.15"/>
+          <circle cx="60" cy="60" r="38" fill="#E59A24"/>
+          <circle cx="60" cy="60" r="31" fill="#FFF8EC"/>
+          <circle cx="48" cy="52" r="7" fill="#5B1932"/>
+          <circle cx="67" cy="48" r="8" fill="#461125"/>
+          <circle cx="58" cy="66" r="9" fill="#5B1932"/>
+          <circle cx="72" cy="64" r="6" fill="#732240"/>
+          <circle cx="46" cy="67" r="6" fill="#461125"/>
+        </svg>
+      </div>
+
+      <div class="space-y-2">
+        <p class="text-[11px] tracking-[0.28em] uppercase text-brand font-bold">ARTISAN BAKERY & COFFEE</p>
+        <h2 id="homeHeroTitle" class="text-2xl font-extrabold tracking-tight">مخبوزات طازجة،<br/>تُصنع بكل حب يومياً</h2>
+        <p id="homeHeroDesc" class="text-xs text-muted max-w-xs mx-auto leading-relaxed">
+          اكتشف تشكيلتنا المختارة من التارت، البسكويت الفاخر، والقهوة المختصة مباشرة إلى طاولتك.
+        </p>
+      </div>
+
+      <div class="pt-1">
+        <button onclick="switchPage('menu')" id="homeFullMenuBtn" class="btn-dark px-8 py-3.5 rounded-xl text-xs tracking-widest uppercase shadow-md">
+          FULL MENU — تصفح القائمة واطلب
+        </button>
+      </div>
+    </div>
+
+    <!-- قسم مختارات بسكوتة (Signature Collection) -->
+    <div class="space-y-4">
+      <div class="text-center space-y-1">
+        <h3 id="homeFeaturedTitle" class="text-sm font-extrabold tracking-[0.2em] uppercase">SIGNATURE PRODUCTS</h3>
+        <p id="homeFeaturedSub" class="text-xs text-muted">الأكثر طلباً في بسكوتة</p>
+      </div>
+
+      <div id="featuredGrid" class="grid grid-cols-2 gap-3"></div>
+    </div>
+
+    <!-- قسم الهوية (THIS IS HOW WE LIVE) -->
+    <div class="cafe-hero rounded-2xl p-6 text-center space-y-3">
+      <p class="text-[11px] tracking-[0.25em] uppercase text-brand font-bold">THIS IS HOW WE LIVE</p>
+      <p id="homeStoryText" class="text-xs opacity-80 leading-relaxed">
+        في بسكوتة، نؤمن أن التفاصيل الصغيرة تصنع الفارق؛ من اختيار أجود أنواع الزبدة والفاكهة الطبيعية حتى فنجان قهوتك المثالي.
+      </p>
+      <button onclick="switchPage('menu')" id="homeStartOrderBtn" class="btn-brand px-6 py-2.5 rounded-xl text-xs">
+        ابدأ طلبك الآن
+      </button>
+    </div>
+
+  </section>
+
+  <!-- ==================== 2. صفحة القائمة والطلب (MENU CATEGORY) ==================== -->
+  <main id="menuView" class="hidden max-w-xl mx-auto p-4 space-y-5">
+
+    <!-- اختيار رقم الطاولة يدوياً -->
+    <div id="tableSelectorBox" class="hidden cafe-card p-4 rounded-2xl space-y-2.5">
+      <p id="selectTableLabel" class="text-xs font-bold text-brand">يرجى تحديد رقم الطاولة للمتابعة:</p>
+      <div class="flex gap-2">
+        <input type="number" id="manualTableInput" min="1" max="50" placeholder="رقم الطاولة (1 - 50)" class="cafe-input w-full rounded-xl px-3.5 py-2 text-sm">
+        <button id="confirmTableBtn" onclick="setManualTable()" class="btn-dark px-5 py-2 rounded-xl text-xs">تأكيد</button>
+      </div>
+    </div>
+
+    <!-- تتبع حالة الطلب الحالي -->
+    <div id="activeOrderTracker" class="hidden cafe-card p-4 rounded-2xl space-y-2" style="border-color: var(--accent-olive);">
+      <div class="flex justify-between items-center">
+        <span class="text-xs font-bold text-olive flex items-center gap-1.5">
+          <span class="w-2 h-2 rounded-full animate-pulse" style="background-color: var(--accent-olive);"></span>
+          <span id="trackerLabel">حالة طلبك الحالي</span>
+        </span>
+        <span id="trackerOrderId" class="text-xs font-mono text-muted"></span>
+      </div>
+      <p id="trackerStatusText" class="text-sm font-bold">تم إرسال الطلب إلى فريق التحضير</p>
+    </div>
+
+    <!-- أزرار الخدمة السريعة -->
+    <div class="grid grid-cols-2 gap-2.5">
+      <button onclick="callWaiter('طلب مساعدة على الطاولة')" class="cafe-card hover:opacity-90 py-3 px-3 rounded-xl text-xs font-bold flex items-center justify-center gap-2">
+        <svg class="w-4 h-4 text-brand" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"/></svg>
+        <span id="btnCallHelp">طلب مساعدة</span>
+      </button>
+      <button onclick="callWaiter('طلب الفاتورة / الحساب')" class="cafe-card hover:opacity-90 py-3 px-3 rounded-xl text-xs font-bold flex items-center justify-center gap-2">
+        <svg class="w-4 h-4 text-olive" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 14l6-6m-5.5.5h.01m4.99 5h.01M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16l3.5-2 3.5 2 3.5-2 3.5 2z"/></svg>
+        <span id="btnReqBill">طلب الفاتورة</span>
+      </button>
+    </div>
+
+    <!-- تصنيفات القائمة + زرار تغيير شكل العرض (كروت / سلايدز) -->
+    <div class="flex items-center justify-between gap-2">
+      <div class="flex gap-2 overflow-x-auto pb-1 no-scrollbar">
+        <button id="catAll" onclick="filterMenu('all', this)" class="cat-btn btn-dark px-4 py-2 rounded-xl text-xs whitespace-nowrap">الكل</button>
+        <button id="catBakery" onclick="filterMenu('bakery', this)" class="cat-btn btn-outline font-semibold px-4 py-2 rounded-xl text-xs whitespace-nowrap">مخبوزات وتارت</button>
+        <button id="catHot" onclick="filterMenu('hot', this)" class="cat-btn btn-outline font-semibold px-4 py-2 rounded-xl text-xs whitespace-nowrap">قهوة ساخنة</button>
+        <button id="catIced" onclick="filterMenu('iced', this)" class="cat-btn btn-outline font-semibold px-4 py-2 rounded-xl text-xs whitespace-nowrap">مشروبات مثلجة</button>
+      </div>
+
+      <!-- زرار التبديل بين القائمة والكروت -->
+      <button onclick="toggleLayout()" id="layoutToggleBtn" aria-label="تغيير طريقة العرض" class="btn-outline p-2 rounded-xl shrink-0">
+        <svg id="gridIcon" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"/></svg>
+        <svg id="listIcon" class="w-4 h-4 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
+      </button>
+    </div>
+
+    <!-- قائمة الأصناف -->
+    <div id="menuGrid" class="grid grid-cols-1 gap-3"></div>
+  </main>
+
+  <!-- شريط السلة السفلي (يظهر في كل الصفحات طالما السلة فيها أصناف) -->
+  <div id="cartBar" class="hidden fixed bottom-4 left-4 right-4 max-w-xl mx-auto cafe-hero p-3.5 rounded-2xl shadow-2xl flex justify-between items-center z-50">
+    <div>
+      <p class="text-[11px] opacity-75"><span id="selectedItemsLabel">الطلبات المختارة</span> (<span id="cartCount">0</span>)</p>
+      <p class="text-base font-extrabold text-brand"><span id="cartTotal">0</span> <span class="currency-label">ج.م</span></p>
+    </div>
+    <button id="reviewOrderBtn" onclick="openCartModal()" class="btn-brand px-5 py-2.5 rounded-xl text-xs shadow">
+      مراجعة الطلب
+    </button>
+  </div>
+
+  <!-- نافذة تخصيص الصنف -->
+  <div id="itemModal" class="hidden fixed inset-0 bg-black/75 backdrop-blur-sm z-50 flex items-end sm:items-center justify-center p-4">
+    <div class="cafe-card w-full max-w-md rounded-2xl p-5 space-y-4">
+      <div class="flex justify-between items-start pb-3" style="border-bottom: 1px solid var(--border-color);">
+        <div>
+          <h3 id="modalItemName" class="text-base font-extrabold"></h3>
+          <p id="modalItemPrice" class="text-xs font-bold text-brand mt-0.5"></p>
+        </div>
+        <button onclick="closeItemModal()" class="text-muted p-1">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div id="sugarOptionBox">
+        <label id="sugarLabel" class="text-xs text-muted block mb-1.5">مستوى السكر</label>
+        <select id="modalSugar" class="cafe-input w-full rounded-xl p-2.5 text-xs">
+          <option value="سكر مظبوط">سكر مظبوط / Regular</option>
+          <option value="بدون سكر">بدون سكر / No Sugar</option>
+          <option value="سكر زيادة">سكر زيادة / Extra Sugar</option>
+          <option value="سكر خفيف">سكر خفيف / Light Sugar</option>
+        </select>
+      </div>
+      <div>
+        <label id="notesLabel" class="text-xs text-muted block mb-1.5">ملاحظات التحضير (اختياري)</label>
+        <input type="text" id="modalNotes" placeholder="مثال: تسخين خفيف، بدون ثلج..." class="cafe-input w-full rounded-xl p-2.5 text-xs">
+      </div>
+      <button id="addToCartModalBtn" onclick="confirmAddToCart()" class="btn-dark w-full py-3 rounded-xl text-xs">
+        إضافة إلى السلة
+      </button>
+    </div>
+  </div>
+
+  <!-- نافذة ملخص السلة -->
+  <div id="cartModal" class="hidden fixed inset-0 bg-black/75 backdrop-blur-sm z-50 flex items-end sm:items-center justify-center p-4">
+    <div class="cafe-card w-full max-w-md rounded-2xl p-5 space-y-4 max-h-[85vh] flex flex-col">
+      <div class="flex justify-between items-center pb-3" style="border-bottom: 1px solid var(--border-color);">
+        <h3 id="cartSummaryTitle" class="text-base font-extrabold">ملخص الطلب</h3>
+        <button onclick="closeCartModal()" class="text-muted p-1">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div id="cartItemsList" class="overflow-y-auto space-y-2 flex-1"></div>
+      <div class="pt-3 flex justify-between font-extrabold text-sm" style="border-top: 1px solid var(--border-color);">
+        <span id="totalDueLabel" class="text-muted">الإجمالي المستحق</span>
+        <span class="text-brand"><span id="modalCartTotal">0</span> <span class="currency-label">ج.م</span></span>
+      </div>
+      <button id="submitOrderBtn" onclick="submitOrder()" class="btn-olive w-full py-3.5 rounded-xl text-xs">
+        تأكيد وإرسال الطلب
+      </button>
+    </div>
+  </div>
+
+  <!-- ==================== 3. لوحة التشغيل (الباريستا والنادل) ==================== -->
+  <section id="staffView" class="hidden max-w-4xl mx-auto p-4 space-y-6">
+    
+    <!-- تسجيل الدخول -->
+    <div id="staffLoginBox" class="max-w-sm mx-auto cafe-card p-6 rounded-2xl space-y-4 mt-8">
+      <div class="text-center space-y-1">
+        <h2 class="text-lg font-extrabold">بوابة فريق عمل بسكوتة</h2>
+        <p class="text-xs text-muted">يرجى تسجيل الدخول للوصول إلى شاشة الطلبات</p>
+      </div>
+      <input type="email" id="staffEmail" placeholder="البريد الإلكتروني" class="cafe-input w-full rounded-xl p-3 text-xs">
+      <input type="password" id="staffPassword" placeholder="كلمة المرور" class="cafe-input w-full rounded-xl p-3 text-xs">
+      <button onclick="loginStaff()" class="btn-dark w-full py-3 rounded-xl text-xs">تسجيل الدخول</button>
+      <p id="loginError" class="text-xs text-red-500 text-center hidden"></p>
+    </div>
+
+    <!-- لوحة التحكم -->
+    <div id="staffDashboard" class="hidden space-y-6">
+      <div class="flex justify-between items-center cafe-card px-4 py-3 rounded-xl">
+        <span class="text-xs font-bold text-olive flex items-center gap-2">
+          <span class="w-2 h-2 rounded-full" style="background-color: var(--accent-olive);"></span>
+          متصل بنظام بسكوتة اللحظي
+        </span>
+        <button onclick="logoutStaff()" class="text-xs bg-red-500/10 text-red-500 border border-red-500/20 px-3 py-1 rounded-lg font-bold">تسجيل خروج</button>
+      </div>
+
+      <!-- إشعارات النادل -->
+      <div>
+        <h3 class="text-xs font-extrabold uppercase tracking-wider text-brand mb-2.5">إشعارات الصالة والطلبات الجاهزة</h3>
+        <div id="waiterAlertsList" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+          <p class="text-xs text-muted">لا توجد إشعارات نشطة حالياً</p>
+        </div>
+      </div>
+
+      <!-- شاشة التحضير -->
+      <div>
+        <h3 class="text-xs font-extrabold uppercase tracking-wider text-olive mb-2.5">طلبات التحضير (Kitchen & Barista KDS)</h3>
+        <div id="ordersList" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
+      </div>
+
+      <!-- مولد روابط NFC و QR -->
+      <div class="cafe-card p-4 rounded-2xl space-y-3">
+        <h3 class="text-xs font-extrabold uppercase tracking-wider">إعداد رموز الطاولات (NFC / QR)</h3>
+        <div class="flex gap-2">
+          <input type="number" id="qrTableNum" min="1" max="50" value="1" placeholder="رقم الطاولة" class="cafe-input rounded-xl px-3 py-2 text-xs w-32">
+          <button onclick="generateTableQR()" class="btn-brand px-4 py-2 rounded-xl text-xs">توليد الرمز والرابط</button>
+        </div>
+        <div id="qrResultBox" class="hidden pt-3 flex flex-col sm:flex-row items-center gap-4" style="border-top: 1px solid var(--border-color);">
+          <img id="qrImage" src="" alt="QR Code" class="w-32 h-32 bg-white p-2 rounded-xl border">
+          <div class="space-y-2 text-center sm:text-right flex-1">
+            <p class="text-xs text-muted">الرابط المخصص لبرمجة شريحة NFC:</p>
+            <input type="text" id="nfcLinkOutput" readonly class="cafe-input w-full rounded-lg p-2 text-xs font-mono text-brand">
+            <button onclick="copyNfcLink()" class="btn-olive text-xs px-4 py-1.5 rounded-lg">نسخ الرابط</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <audio id="bellSound" src="https://assets.mixkit.co/active_storage/sfx/2869/2869-preview.mp3" preload="auto"></audio>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import { getFirestore, collection, addDoc, onSnapshot, query, orderBy, doc, getDoc, updateDoc, deleteDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+    import { getAuth, signInWithEmailAndPassword, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyA6XF8cHhJGdKNemebYNdQoJVMy3Ektphw",
+      authDomain: "smart-cafe-df364.firebaseapp.com",
+      projectId: "smart-cafe-df364",
+      storageBucket: "smart-cafe-df364.firebasestorage.app",
+      messagingSenderId: "831540197184",
+      appId: "1:831540197184:web:4095e4cc03b3fb01b2aca5"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
+    const auth = getAuth(app);
+
+    // ==================== إدارة الثيم ====================
+    function applyTheme(theme) {
+      document.documentElement.setAttribute('data-theme', theme);
+      localStorage.setItem('cafe_theme', theme);
+      document.getElementById('sunIcon').classList.toggle('hidden', theme !== 'dark');
+      document.getElementById('moonIcon').classList.toggle('hidden', theme === 'dark');
+    }
+    applyTheme(localStorage.getItem('cafe_theme') || 'light');
+
+    window.toggleTheme = () => {
+      const current = document.documentElement.getAttribute('data-theme');
+      applyTheme(current === 'dark' ? 'light' : 'dark');
+    };
+
+    // ==================== منيو بسكوتة باللغتين ====================
+    const MENU_ITEMS = [
+      { id: 1, featured: true, name: { ar: "تارت التوت والكريمة", en: "Berry Custard Tart" }, price: 95, cat: "bakery", desc: { ar: "بسكويت مقرمش محشو بكريمة الفانيليا وتوت بري طازج", en: "Crisp shortcrust tart with vanilla cream & fresh berries" } },
+      { id: 2, featured: true, name: { ar: "بسكوتة زبدة كلاسيك", en: "Signature Butter Biscuit" }, price: 55, cat: "bakery", desc: { ar: "بسكويت بسكوتة الأصلي بالزبدة الطبيعية الفاخرة", en: "Our signature golden artisan butter biscuit" } },
+      { id: 3, featured: true, name: { ar: "فلات وايت مختص", en: "Specialty Flat White" }, price: 65, cat: "hot", desc: { ar: "دبل شوت إسبريسو مع حليب مخملي ناعم", en: "Double espresso shot with silky micro-foamed milk" } },
+      { id: 4, featured: true, name: { ar: "سبانش لاتيه مثلج", en: "Iced Spanish Latte" }, price: 75, cat: "iced", desc: { ar: "مزيج الإسبريسو البارد مع الحليب المحلى", en: "Chilled espresso blended with sweetened milk" } },
+      { id: 5, featured: false, name: { ar: "كوكيز شوكولاتة بلجيكية", en: "Belgian Choco Cookie" }, price: 60, cat: "bakery", desc: { ar: "كوكيز طري محشو بقطع الشوكولاتة الداكنة", en: "Soft-baked cookie loaded with dark Belgian chocolate" } },
+      { id: 6, featured: false, name: { ar: "آيس كراميل ماكياتو", en: "Iced Caramel Macchiato" }, price: 80, cat: "iced", desc: { ar: "حليب بارد وإسبريسو مع صوص الكراميل المملح", en: "Cold milk, espresso, and salted caramel drizzle" } }
+    ];
+
+    // ==================== قاموس الترجمة ====================
+    const I18N = {
+      ar: {
+        navHome: "الرئيسية",
+        navMenu: "Menu",
+        ops: "التشغيل",
+        homeHeroTitle: "مخبوزات طازجة،<br/>تُصنع بكل حب يومياً",
+        homeHeroDesc: "اكتشف تشكيلتنا المختارة من التارت، البسكويت الفاخر، والقهوة المختصة مباشرة إلى طاولتك.",
+        homeFullMenuBtn: "FULL MENU — تصفح القائمة واطلب",
+        homeFeaturedTitle: "SIGNATURE PRODUCTS",
+        homeFeaturedSub: "الأكثر طلباً في بسكوتة",
+        homeStoryText: "في بسكوتة، نؤمن أن التفاصيل الصغيرة تصنع الفارق؛ من اختيار أجود أنواع الزبدة والفاكهة الطبيعية حتى فنجان قهوتك المثالي.",
+        homeStartOrderBtn: "ابدأ طلبك الآن",
+        selectTable: "يرجى تحديد رقم الطاولة للمتابعة:",
+        tablePlaceholder: "رقم الطاولة (1 - 50)",
+        confirm: "تأكيد",
+        trackerLabel: "حالة طلبك الحالي",
+        trackerSent: "تم إرسال الطلب إلى فريق التحضير",
+        callHelp: "طلب مساعدة",
+        reqBill: "طلب الفاتورة",
+        all: "الكل",
+        bakery: "مخبوزات وتارت",
+        hot: "قهوة ساخنة",
+        iced: "مشروبات مثلجة",
+        add: "إضافة",
+        currency: "ج.م",
+        selectedItems: "الطلبات المختارة",
+        reviewOrder: "مراجعة الطلب",
+        sugarLabel: "مستوى السكر",
+        notesLabel: "ملاحظات التحضير (اختياري)",
+        notesPlaceholder: "مثال: تسخين خفيف، بدون ثلج...",
+        addToCart: "إضافة إلى السلة",
+        cartSummary: "ملخص الطلب",
+        totalDue: "الإجمالي المستحق",
+        submitOrder: "تأكيد وإرسال الطلب",
+        remove: "إزالة"
+      },
+      en: {
+        navHome: "Home",
+        navMenu: "Menu",
+        ops: "Staff",
+        homeHeroTitle: "Freshly Baked,<br/>Crafted With Love Daily",
+        homeHeroDesc: "Explore our curated selection of artisan tarts, signature biscuits, and specialty coffee straight to your table.",
+        homeFullMenuBtn: "FULL MENU — ORDER NOW",
+        homeFeaturedTitle: "SIGNATURE PRODUCTS",
+        homeFeaturedSub: "Bascota's Most Loved Picks",
+        homeStoryText: "At Bascota, we believe small details make all the difference; from pure butter and fresh berries to your perfect cup of coffee.",
+        homeStartOrderBtn: "Start Your Order",
+        selectTable: "Please select your table number to continue:",
+        tablePlaceholder: "Table Number (1 - 50)",
+        confirm: "Confirm",
+        trackerLabel: "Current Order Status",
+        trackerSent: "Your order has been sent to our team",
+        callHelp: "Request Assistance",
+        reqBill: "Request Bill",
+        all: "All",
+        bakery: "Bakery & Tarts",
+        hot: "Hot Coffee",
+        iced: "Iced Drinks",
+        add: "Add",
+        currency: "EGP",
+        selectedItems: "Selected Items",
+        reviewOrder: "Review Order",
+        sugarLabel: "Sugar Level",
+        notesLabel: "Preparation Notes (Optional)",
+        notesPlaceholder: "e.g., Warmed up, no ice...",
+        addToCart: "Add to Cart",
+        cartSummary: "Order Summary",
+        totalDue: "Total Amount",
+        submitOrder: "Confirm & Place Order",
+        remove: "Remove"
+      }
+    };
+
+    let currentLang = localStorage.getItem('cafe_lang') || 'ar';
+    let currentLayout = localStorage.getItem('cafe_layout') || 'list';
+    let currentPage = 'home';
+    let currentCat = 'all';
+    let currentTable = null;
+    let cart = [];
+    let selectedItem = null;
+    let lastOrderTime = 0;
+
+    // ==================== التنقل بين الصفحات (Main / Menu / Staff) ====================
+    window.switchPage = (page) => {
+      currentPage = page;
+      document.getElementById('homeView').classList.toggle('hidden', page !== 'home');
+      document.getElementById('menuView').classList.toggle('hidden', page !== 'menu');
+      document.getElementById('staffView').classList.toggle('hidden', page !== 'staff');
+
+      // تحديث شكل أزرار الهيدر
+      document.getElementById('navHomeBtn').className = page === 'home' ? 'btn-dark text-[11px] px-3 py-1.5 rounded-lg' : 'btn-outline text-[11px] font-bold px-3 py-1.5 rounded-lg';
+      document.getElementById('navMenuBtn').className = page === 'menu' ? 'btn-dark text-[11px] px-3 py-1.5 rounded-lg' : 'btn-outline text-[11px] font-bold px-3 py-1.5 rounded-lg';
+      document.getElementById('modeSwitchBtn').className = page === 'staff' ? 'btn-brand text-[11px] px-2.5 py-1.5 rounded-lg' : 'btn-outline text-[11px] font-bold px-2.5 py-1.5 rounded-lg';
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    };
+
+    // ==================== تبديل شكل العرض (كروت / قائمة) ====================
+    function updateLayoutIcons() {
+      document.getElementById('gridIcon').classList.toggle('hidden', currentLayout === 'grid');
+      document.getElementById('listIcon').classList.toggle('hidden', currentLayout !== 'grid');
+    }
+    updateLayoutIcons();
+
+    window.toggleLayout = () => {
+      currentLayout = currentLayout === 'list' ? 'grid' : 'list';
+      localStorage.setItem('cafe_layout', currentLayout);
+      updateLayoutIcons();
+      filterMenu(currentCat);
+    };
+
+    // ==================== تبديل اللغة ====================
+    window.toggleLang = () => {
+      currentLang = currentLang === 'ar' ? 'en' : 'ar';
+      localStorage.setItem('cafe_lang', currentLang);
+      applyLanguage();
+    };
+
+    function applyLanguage() {
+      const t = I18N[currentLang];
+      document.documentElement.lang = currentLang;
+      document.documentElement.dir = currentLang === 'ar' ? 'rtl' : 'ltr';
+      document.getElementById('langToggleBtn').textContent = currentLang === 'ar' ? 'EN' : 'عربي';
+
+      document.getElementById('navHomeBtn').textContent = t.navHome;
+      document.getElementById('navMenuBtn').textContent = t.navMenu;
+      document.getElementById('modeSwitchBtn').textContent = t.ops;
+
+      document.getElementById('homeHeroTitle').innerHTML = t.homeHeroTitle;
+      document.getElementById('homeHeroDesc').textContent = t.homeHeroDesc;
+      document.getElementById('homeFullMenuBtn').textContent = t.homeFullMenuBtn;
+      document.getElementById('homeFeaturedTitle').textContent = t.homeFeaturedTitle;
+      document.getElementById('homeFeaturedSub').textContent = t.homeFeaturedSub;
+      document.getElementById('homeStoryText').textContent = t.homeStoryText;
+      document.getElementById('homeStartOrderBtn').textContent = t.homeStartOrderBtn;
+
+      document.getElementById('selectTableLabel').textContent = t.selectTable;
+      document.getElementById('manualTableInput').placeholder = t.tablePlaceholder;
+      document.getElementById('confirmTableBtn').textContent = t.confirm;
+      document.getElementById('trackerLabel').textContent = t.trackerLabel;
+      document.getElementById('trackerStatusText').textContent = t.trackerSent;
+      document.getElementById('btnCallHelp').textContent = t.callHelp;
+      document.getElementById('btnReqBill').textContent = t.reqBill;
+      document.getElementById('catAll').textContent = t.all;
+      document.getElementById('catBakery').textContent = t.bakery;
+      document.getElementById('catHot').textContent = t.hot;
+      document.getElementById('catIced').textContent = t.iced;
+      document.getElementById('selectedItemsLabel').textContent = t.selectedItems;
+      document.getElementById('reviewOrderBtn').textContent = t.reviewOrder;
+      document.getElementById('sugarLabel').textContent = t.sugarLabel;
+      document.getElementById('notesLabel').textContent = t.notesLabel;
+      document.getElementById('modalNotes').placeholder = t.notesPlaceholder;
+      document.getElementById('addToCartModalBtn').textContent = t.addToCart;
+      document.getElementById('cartSummaryTitle').textContent = t.cartSummary;
+      document.getElementById('totalDueLabel').textContent = t.totalDue;
+      document.getElementById('submitOrderBtn').textContent = t.submitOrder;
+
+      document.querySelectorAll('.currency-label').forEach(el => el.textContent = t.currency);
+      renderFeaturedHome();
+      filterMenu(currentCat);
+    }
+
+    // رسم المختارات في الصفحة الرئيسية
+    function renderFeaturedHome() {
+      const t = I18N[currentLang];
+      const featured = MENU_ITEMS.filter(i => i.featured);
+      document.getElementById('featuredGrid').innerHTML = featured.map(item => `
+        <div class="cafe-card p-3.5 rounded-2xl flex flex-col justify-between gap-2.5">
+          <div class="space-y-1">
+            <h4 class="font-bold text-xs leading-snug">${item.name[currentLang]}</h4>
+            <p class="text-[11px] text-muted line-clamp-2">${item.desc[currentLang]}</p>
+          </div>
+          <div class="pt-2 flex items-center justify-between" style="border-top: 1px solid var(--border-color);">
+            <span class="text-xs font-extrabold text-brand">${item.price} ${t.currency}</span>
+            <button onclick="openItemModal(${item.id})" class="btn-dark px-2.5 py-1 rounded-lg text-[10px]">
+              ${t.add}
+            </button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    // ==================== إعداد الطاولة ====================
+    const urlParams = new URLSearchParams(window.location.search);
+    const tableParam = parseInt(urlParams.get('table'));
+    if (tableParam && tableParam >= 1 && tableParam <= 50) {
+      setTable(tableParam);
+      // لو الزبون عمل سكان لـ QR طاولة، يفتحله صفحة المنيو مباشرة أو يقدر يتصفح الرئيسية
+    } else {
+      document.getElementById('tableSelectorBox').classList.remove('hidden');
+    }
+
+    function setTable(num) {
+      currentTable = num;
+      const badge = document.getElementById('tableBadge');
+      badge.textContent = `#${num}`;
+      badge.classList.remove('hidden');
+      document.getElementById('tableSelectorBox').classList.add('hidden');
+    }
+
+    window.setManualTable = () => {
+      const val = parseInt(document.getElementById('manualTableInput').value);
+      if (val >= 1 && val <= 50) setTable(val);
+      else alert(currentLang === 'ar' ? "يرجى إدخال رقم طاولة صحيح من 1 إلى 50" : "Please enter a valid table number (1 - 50)");
+    };
+
+    // ==================== رسم المنيو (كروت أو قائمة) ====================
+    window.filterMenu = (cat, btnEl = null) => {
+      currentCat = cat;
+      if (btnEl) {
+        document.querySelectorAll('.cat-btn').forEach(b => {
+          b.className = "cat-btn btn-outline font-semibold px-4 py-2 rounded-xl text-xs whitespace-nowrap";
+        });
+        btnEl.className = "cat-btn btn-dark px-4 py-2 rounded-xl text-xs whitespace-nowrap";
+      }
+      const t = I18N[currentLang];
+      const grid = document.getElementById('menuGrid');
+      const filtered = cat === 'all' ? MENU_ITEMS : MENU_ITEMS.filter(i => i.cat === cat);
+
+      if (currentLayout === 'grid') {
+        grid.className = "grid grid-cols-2 gap-3";
+        grid.innerHTML = filtered.map(item => `
+          <div class="cafe-card p-3.5 rounded-2xl flex flex-col justify-between gap-3">
+            <div class="space-y-1.5">
+              <h4 class="font-bold text-sm leading-snug">${item.name[currentLang]}</h4>
+              <p class="text-[11px] text-muted leading-relaxed line-clamp-2">${item.desc[currentLang]}</p>
+            </div>
+            <div class="pt-2 flex items-center justify-between gap-2" style="border-top: 1px solid var(--border-color);">
+              <span class="text-xs font-extrabold text-brand">${item.price} ${t.currency}</span>
+              <button onclick="openItemModal(${item.id})" class="btn-brand px-3 py-1.5 rounded-lg text-[11px]">
+                ${t.add}
+              </button>
+            </div>
+          </div>
+        `).join('');
+      } else {
+        grid.className = "grid grid-cols-1 gap-3";
+        grid.innerHTML = filtered.map(item => `
+          <div class="cafe-card p-4 rounded-2xl flex justify-between items-center gap-3">
+            <div class="space-y-1">
+              <h4 class="font-bold text-sm">${item.name[currentLang]}</h4>
+              <p class="text-xs text-muted leading-relaxed">${item.desc[currentLang]}</p>
+              <p class="text-xs font-extrabold text-brand pt-1">${item.price} ${t.currency}</p>
+            </div>
+            <button onclick="openItemModal(${item.id})" class="btn-brand px-4 py-2 rounded-xl text-xs shrink-0">
+              ${t.add}
+            </button>
+          </div>
+        `).join('');
+      }
+    };
+
+    applyLanguage();
+
+    // ==================== السلة والطلبات ====================
+    window.openItemModal = (id) => {
+      selectedItem = MENU_ITEMS.find(i => i.id === id);
+      const t = I18N[currentLang];
+      document.getElementById('modalItemName').textContent = selectedItem.name[currentLang];
+      document.getElementById('modalItemPrice').textContent = `${selectedItem.price} ${t.currency}`;
+      document.getElementById('modalNotes').value = '';
+      // إظهار خيار السكر للمشروبات فقط وإخفاؤه عن المخبوزات
+      document.getElementById('sugarOptionBox').classList.toggle('hidden', selectedItem.cat === 'bakery');
+      document.getElementById('itemModal').classList.remove('hidden');
+    };
+    window.closeItemModal = () => document.getElementById('itemModal').classList.add('hidden');
+
+    window.confirmAddToCart = () => {
+      const sugar = selectedItem.cat === 'bakery' ? 'عادي' : document.getElementById('modalSugar').value;
+      const notes = document.getElementById('modalNotes').value.trim();
+      cart.push({ ...selectedItem, sugar, notes });
+      closeItemModal();
+      updateCartUI();
+      alert(currentLang === 'ar' ? `تمت إضافة ${selectedItem.name.ar}` : `Added ${selectedItem.name.en}`);
+    };
+
+    function updateCartUI() {
+      const bar = document.getElementById('cartBar');
+      if (cart.length === 0) { bar.classList.add('hidden'); return; }
+      bar.classList.remove('hidden');
+      document.getElementById('cartCount').textContent = cart.length;
+      const total = cart.reduce((sum, i) => sum + i.price, 0);
+      document.getElementById('cartTotal').textContent = total;
+      document.getElementById('modalCartTotal').textContent = total;
+    }
+
+    window.openCartModal = () => {
+      const t = I18N[currentLang];
+      document.getElementById('cartItemsList').innerHTML = cart.map((item, idx) => `
+        <div class="cafe-input p-3 rounded-xl flex justify-between items-center text-xs">
+          <div>
+            <p class="font-bold">${item.name[currentLang]} — <span class="text-brand">${item.price} ${t.currency}</span></p>
+            <p class="text-muted mt-0.5">${item.sugar}${item.notes ? ' | ' + item.notes : ''}</p>
+          </div>
+          <button onclick="removeFromCart(${idx})" class="text-red-500 font-bold px-2">${t.remove}</button>
+        </div>
+      `).join('');
+      document.getElementById('cartModal').classList.remove('hidden');
+    };
+    window.closeCartModal = () => document.getElementById('cartModal').classList.add('hidden');
+    window.removeFromCart = (idx) => { cart.splice(idx, 1); updateCartUI(); openCartModal(); if(cart.length===0) closeCartModal(); };
+
+    window.submitOrder = async () => {
+      if (!currentTable) {
+        closeCartModal();
+        switchPage('menu');
+        alert(currentLang === 'ar' ? "يرجى تحديد رقم الطاولة أولاً" : "Please select a table number first");
+        return;
+      }
+      const now = Date.now();
+      if (now - lastOrderTime < 30000) { alert(currentLang === 'ar' ? "يرجى الانتظار 30 ثانية قبل إرسال طلب جديد" : "Please wait 30 seconds before placing another order"); return; }
+
+      const btn = document.getElementById('submitOrderBtn');
+      btn.disabled = true; btn.textContent = currentLang === 'ar' ? "جاري الإرسال..." : "Sending...";
+
+      try {
+        const total = cart.reduce((sum, i) => sum + i.price, 0);
+        const docRef = await addDoc(collection(db, "orders"), {
+          tableNumber: currentTable,
+          items: cart.map(i => ({ name: i.name.ar, price: i.price, sugar: i.sugar, notes: i.notes })),
+          total: total,
+          status: "pending",
+          createdAt: serverTimestamp()
+        });
+
+        lastOrderTime = now;
+        cart = [];
+        updateCartUI();
+        closeCartModal();
+        switchPage('menu');
+
+        document.getElementById('activeOrderTracker').classList.remove('hidden');
+        document.getElementById('trackerOrderId').textContent = `#${docRef.id.slice(0,5).toUpperCase()}`;
+        alert(currentLang === 'ar' ? "تم إرسال طلبك بنجاح" : "Order sent successfully");
+      } catch (err) {
+        alert("Error: " + err.message);
+      } finally {
+        btn.disabled = false; btn.textContent = I18N[currentLang].submitOrder;
+      }
+    };
+
+    window.callWaiter = async (reason) => {
+      if (!currentTable) { alert(currentLang === 'ar' ? "يرجى تحديد رقم الطاولة أولاً" : "Please select a table number first"); return; }
+      try {
+        await addDoc(collection(db, "calls"), {
+          tableNumber: currentTable,
+          reason: reason,
+          createdAt: serverTimestamp()
+        });
+        alert(currentLang === 'ar' ? `تم إرسال الإشعار — طاولة #${currentTable}` : `Request sent — Table #${currentTable}`);
+      } catch (e) {
+        alert("Error: " + e.message);
+      }
+    };
+
+    // ==================== لوحة الاستاف ====================
+    window.loginStaff = async () => {
+      const email = document.getElementById('staffEmail').value.trim();
+      const pass = document.getElementById('staffPassword').value;
+      const errBox = document.getElementById('loginError');
+      try {
+        await signInWithEmailAndPassword(auth, email, pass);
+        errBox.classList.add('hidden');
+      } catch (e) {
+        errBox.textContent = "بيانات الدخول غير صحيحة";
+        errBox.classList.remove('hidden');
+      }
+    };
+
+    window.logoutStaff = () => signOut(auth);
+
+    onAuthStateChanged(auth, (user) => {
+      if (user) {
+        document.getElementById('staffLoginBox').classList.add('hidden');
+        document.getElementById('staffDashboard').classList.remove('hidden');
+        listenToOrders();
+        listenToCalls();
+      } else {
+        document.getElementById('staffLoginBox').classList.remove('hidden');
+        document.getElementById('staffDashboard').classList.add('hidden');
+      }
+    });
+
+    let initialLoad = true;
+    function listenToOrders() {
+      const q = query(collection(db, "orders"), orderBy("createdAt", "desc"));
+      onSnapshot(q, (snapshot) => {
+        if (!initialLoad && snapshot.docChanges().some(c => c.type === 'added')) {
+          document.getElementById('bellSound').play().catch(()=>{});
+        }
+        initialLoad = false;
+
+        const list = document.getElementById('ordersList');
+        const readyAlerts = [];
+        list.innerHTML = '';
+
+        snapshot.forEach((docSnap) => {
+          const o = docSnap.data();
+          const id = docSnap.id;
+
+          if (o.status === 'ready') {
+            readyAlerts.push(`
+              <div class="cafe-card p-3.5 rounded-xl flex justify-between items-center" style="border-right: 4px solid var(--accent-olive);">
+                <div>
+                  <p class="font-extrabold text-olive text-xs">طلب طاولة #${o.tableNumber} جاهز للتقديم</p>
+                  <p class="text-[11px] text-muted mt-0.5">يرجى الاستلام من الكاونتر</p>
+                </div>
+                <button onclick="completeOrder('${id}')" class="btn-olive px-3 py-1.5 rounded-lg text-xs">تم التسليم</button>
+              </div>
+            `);
+          }
+
+          const borderStyle = o.status === 'pending' ? 'var(--accent-brand)' : o.status === 'preparing' ? '#231F20' : 'var(--accent-olive)';
+
+          list.innerHTML += `
+            <div class="cafe-card p-4 rounded-2xl space-y-2.5" style="border-right: 4px solid ${borderStyle};">
+              <div class="flex justify-between items-center">
+                <span class="btn-brand px-2.5 py-0.5 rounded-md text-xs">طاولة #${o.tableNumber}</span>
+                <span class="text-[11px] font-bold ${o.status==='ready'?'text-olive':'text-brand'}">
+                  ${o.status==='pending'?'قيد الانتظار':o.status==='preparing'?'جاري التحضير':'جاهز للتقديم'}
+                </span>
+              </div>
+              <ul class="text-xs space-y-1.5 py-2.5" style="border-top: 1px solid var(--border-color); border-bottom: 1px solid var(--border-color);">
+                ${o.items.map(i => `<li>• <span class="font-bold">${i.name}</span> <span class="text-muted">(${i.sugar})</span> ${i.notes ? `<span class="text-brand text-[11px]">[${i.notes}]</span>` : ''}</li>`).join('')}
+              </ul>
+              <div class="flex justify-between items-center pt-0.5">
+                <span class="text-xs font-bold text-muted">الإجمالي: ${o.total} ج.م</span>
+                <div class="flex gap-1.5">
+                  ${o.status === 'pending' ? `<button onclick="updateStatus('${id}', 'preparing')" class="btn-brand px-3 py-1 rounded-lg text-xs">بدء التحضير</button>` : ''}
+                  ${o.status === 'preparing' ? `<button onclick="updateStatus('${id}', 'ready')" class="btn-olive px-3 py-1 rounded-lg text-xs">جاهز</button>` : ''}
+                  <button onclick="completeOrder('${id}')" class="btn-outline px-2.5 py-1 rounded-lg text-xs font-semibold">إغلاق</button>
+                </div>
+              </div>
+            </div>
+          `;
+        });
+
+        renderWaiterBox(readyAlerts);
+      });
+    }
+
+    let customerCalls = [];
+    let readyOrderCards = [];
+    function renderWaiterBox(newReady = null) {
+      if (newReady !== null) readyOrderCards = newReady;
+      const box = document.getElementById('waiterAlertsList');
+      const all = [...readyOrderCards, ...customerCalls];
+      box.innerHTML = all.length ? all.join('') : '<p class="text-xs text-muted">لا توجد إشعارات نشطة حالياً</p>';
+    }
+
+    function listenToCalls() {
+      const q = query(collection(db, "calls"), orderBy("createdAt", "desc"));
+      onSnapshot(q, (snapshot) => {
+        customerCalls = [];
+        snapshot.forEach((d) => {
+          const c = d.data();
+          customerCalls.push(`
+            <div class="cafe-card p-3.5 rounded-xl flex justify-between items-center" style="border-right: 4px solid var(--accent-brand);">
+              <div>
+                <p class="font-extrabold text-brand text-xs">طاولة #${c.tableNumber}</p>
+                <p class="text-[11px] mt-0.5">${c.reason}</p>
+              </div>
+              <button onclick="dismissCall('${d.id}')" class="btn-brand px-3 py-1.5 rounded-lg text-xs">تمت الاستجابة</button>
+            </div>
+          `);
+        });
+        renderWaiterBox();
+      });
+    }
+
+    window.updateStatus = async (id, status) => {
+      await updateDoc(doc(db, "orders", id), { status });
+    };
+
+    window.completeOrder = async (id) => {
+      if (!confirm("تأكيد إغلاق الطلب وترحيله للحسابات؟")) return;
+      const orderRef = doc(db, "orders", id);
+      const snap = await getDoc(orderRef);
+      if (snap.exists()) {
+        const data = snap.data();
+        await addDoc(collection(db, "sales_history"), {
+          items: data.items.map(i => ({ name: i.name, price: i.price })),
+          total: data.total,
+          date: new Date().toISOString().split('T')[0]
+        });
+        await deleteDoc(orderRef);
+      }
+    };
+
+    window.dismissCall = async (id) => {
+      await deleteDoc(doc(db, "calls", id));
+    };
+
+    window.generateTableQR = () => {
+      const num = document.getElementById('qrTableNum').value || 1;
+      const baseUrl = window.location.origin + window.location.pathname;
+      const fullLink = `${baseUrl}?table=${num}`;
+      document.getElementById('nfcLinkOutput').value = fullLink;
+      document.getElementById('qrImage').src = `https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=${encodeURIComponent(fullLink)}`;
+      document.getElementById('qrResultBox').classList.remove('hidden');
+    };
+    window.copyNfcLink = () => {
+      const inp = document.getElementById('nfcLinkOutput');
+      inp.select();
+      navigator.clipboard.writeText(inp.value);
+      alert(currentLang === 'ar' ? "تم نسخ الرابط بنجاح" : "Link copied successfully");
+    };
+  </script>
+  <script src="app.js"></script>
+</body>
+</html>
