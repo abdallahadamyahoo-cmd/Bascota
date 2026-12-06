@@ -10,7 +10,94 @@
 <body class="min-h-screen pb-28 antialiased">
 
   <!-- ==================== الهيدر العلوي (بستيل بسكوتة) ==================== -->
-  https://abdallahadamyahoo-cmd.github.io/Bascota/
+    <!-- ==================== الهيدر العلوي المينيمال (بـ 3 شرط) ==================== -->
+  <header class="sticky top-0 z-40 cafe-header px-4 py-3 flex justify-between items-center">
+    
+    <!-- زرار الـ 3 شرط (Hamburger Menu) -->
+    <button onclick="toggleDrawer()" aria-label="القائمة" class="btn-outline p-2 rounded-xl">
+      <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>
+      </svg>
+    </button>
+
+    <!-- اللوجو في المنتصف -->
+    <a href="#" onclick="switchPage('home'); return false;" class="flex flex-col items-center justify-center cursor-pointer hover:opacity-85 transition">
+      <span class="bascota-logo-ar">بسكوتة</span>
+      <span class="bascota-logo-en">BASCOTA</span>
+    </a>
+
+    <!-- أدوات سريعة (رقم الطاولة + اللغة + الدارك مود) -->
+    <div class="flex items-center gap-1.5">
+      <span id="tableBadge" class="hidden px-2 py-1 rounded-lg text-[11px] font-bold text-white" style="background-color: var(--accent-olive);">
+        #--
+      </span>
+
+      <button onclick="toggleLang()" id="langToggleBtn" class="btn-outline text-[11px] font-extrabold px-2 py-1.5 rounded-lg">
+        EN
+      </button>
+
+      <button onclick="toggleTheme()" id="themeToggleBtn" aria-label="تغيير المظهر" class="btn-outline p-1.5 rounded-lg">
+        <svg id="sunIcon" class="w-4 h-4 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
+        <svg id="moonIcon" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- ==================== القائمة الجانبية (تفتح من الـ 3 شرط) ==================== -->
+  <div id="sideDrawerBackdrop" onclick="toggleDrawer()" class="hidden fixed inset-0 bg-black/60 backdrop-blur-xs z-50 transition-opacity"></div>
+  <aside id="sideDrawer" class="hidden fixed top-0 bottom-0 right-0 w-72 max-w-[80vw] cafe-card z-50 p-5 flex flex-col justify-between shadow-2xl">
+    <div class="space-y-6">
+      <!-- رأس القائمة -->
+      <div class="flex justify-between items-center pb-4" style="border-bottom: 1px solid var(--border-color);">
+        <div>
+          <span class="bascota-logo-ar text-xl">بسكوتة</span>
+          <span class="bascota-logo-en block">BASCOTA</span>
+        </div>
+        <button onclick="toggleDrawer()" class="btn-outline p-1.5 rounded-lg text-muted">✕</button>
+      </div>
+
+      <!-- روابط التنقل -->
+      <nav class="space-y-2">
+        <button onclick="switchPage('home'); toggleDrawer();" id="navHomeBtn" class="w-full text-start px-4 py-3 rounded-xl text-xs font-bold btn-dark flex items-center justify-between">
+          <span>الرئيسية / Home</span>
+          <span>←</span>
+        </button>
+
+        <button onclick="switchPage('menu'); toggleDrawer();" id="navMenuBtn" class="w-full text-start px-4 py-3 rounded-xl text-xs font-bold btn-outline flex items-center justify-between">
+          <span>القائمة / Menu</span>
+          <span>☕</span>
+        </button>
+
+        <button onclick="switchPage('league'); toggleDrawer();" id="navLeagueBtn" class="w-full text-start px-4 py-3 rounded-xl text-xs font-bold btn-outline text-brand flex items-center justify-between">
+          <span>Bascota League</span>
+          <span>🏆</span>
+        </button>
+
+        <!-- يظهر للاستاف فقط بعد تسجيل الدخول -->
+        <button onclick="switchPage('staff'); toggleDrawer();" id="modeSwitchBtn" class="hidden w-full text-start px-4 py-3 rounded-xl text-xs font-bold btn-brand flex items-center justify-between">
+          <span>شاشة التشغيل / Staff</span>
+          <span>⚡</span>
+        </button>
+
+        <!-- يظهر للأونر فقط بعد تسجيل الدخول -->
+        <a href="owner.html" id="ownerHeaderBtn" class="hidden w-full text-start px-4 py-3 rounded-xl text-xs font-bold btn-dark flex items-center justify-between">
+          <span>لوحة الإدارة / Analytics</span>
+          <span>📊</span>
+        </a>
+      </nav>
+    </div>
+
+    <!-- أسفل القائمة (زرار الدخول أو الخروج) -->
+    <div class="pt-4 space-y-2" style="border-top: 1px solid var(--border-color);">
+      <button onclick="toggleDrawer(); openLoginModal();" id="loginHeaderBtn" class="w-full btn-brand py-3 rounded-xl text-xs">
+        تسجيل الدخول / Login
+      </button>
+      <button onclick="toggleDrawer(); logoutStaff();" id="logoutDrawerBtn" class="hidden w-full bg-red-500/10 text-red-500 border border-red-500/20 py-2.5 rounded-xl text-xs font-bold">
+        تسجيل خروج
+      </button>
+    </div>
+  </aside>
+
     
     <!-- أزرار التنقل السريع (الرئيسية / المنيو) -->
     <div class="flex items-center gap-1.5">
