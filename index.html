@@ -10,25 +10,25 @@
 <body class="min-h-screen pb-28 antialiased">
 
   <!-- ==================== الهيدر العلوي (بستيل بسكوتة) ==================== -->
-  <header class="sticky top-0 z-40 cafe-header px-4 py-3 flex justify-between items-center">
+  <header class="sticky top-0 z-40 cafe-header px-3.5 py-3 flex justify-between items-center gap-2">
     
     <!-- أزرار التنقل السريع (الرئيسية / المنيو) -->
     <div class="flex items-center gap-1.5">
-      <button onclick="switchPage('home')" id="navHomeBtn" class="btn-dark text-[11px] px-3 py-1.5 rounded-lg">
+      <button onclick="switchPage('home')" id="navHomeBtn" class="btn-dark text-[11px] px-2.5 py-1.5 rounded-lg">
         الرئيسية
       </button>
-      <button onclick="switchPage('menu')" id="navMenuBtn" class="btn-outline text-[11px] font-bold px-3 py-1.5 rounded-lg">
+      <button onclick="switchPage('menu')" id="navMenuBtn" class="btn-outline text-[11px] font-bold px-2.5 py-1.5 rounded-lg">
         Menu
       </button>
     </div>
 
     <!-- اللوجو في المنتصف (يرجع للصفحة الرئيسية) -->
-    <a href="#" onclick="switchPage('home'); return false;" class="flex flex-col items-center justify-center cursor-pointer hover:opacity-85 transition">
+    <a href="#" onclick="switchPage('home'); return false;" class="flex flex-col items-center justify-center cursor-pointer hover:opacity-85 transition shrink-0">
       <span class="bascota-logo-ar">بسكوتة</span>
       <span class="bascota-logo-en">BASCOTA</span>
     </a>
 
-    <!-- أدوات التحكم (الطاولة + اللغة + الثيم + التشغيل) -->
+    <!-- أدوات التحكم (الطاولة + اللغة + الثيم + الدخول/الصلاحيات) -->
     <div class="flex items-center gap-1.5">
       <span id="tableBadge" class="hidden px-2 py-1 rounded-lg text-[11px] font-bold text-white" style="background-color: var(--accent-olive);">
         #--
@@ -43,19 +43,29 @@
         <svg id="moonIcon" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg>
       </button>
 
-      <button onclick="switchPage('staff')" id="modeSwitchBtn" class="btn-outline text-[11px] font-bold px-2.5 py-1.5 rounded-lg">
+      <!-- زرار تسجيل الدخول (يظهر للزوار فقط) -->
+      <button onclick="openLoginModal()" id="loginHeaderBtn" class="btn-outline text-[11px] font-bold px-2.5 py-1.5 rounded-lg">
+        دخول
+      </button>
+
+      <!-- زرار التشغيل (يظهر للاستاف والأونر فقط بعد الدخول) -->
+      <button onclick="switchPage('staff')" id="modeSwitchBtn" class="hidden btn-brand text-[11px] font-bold px-2.5 py-1.5 rounded-lg">
         التشغيل
       </button>
+
+      <!-- زرار الإدارة (يظهر للأونر فقط بعد الدخول) -->
+      <a href="owner.html" id="ownerHeaderBtn" class="hidden btn-dark text-[11px] font-bold px-2.5 py-1.5 rounded-lg">
+        الإدارة
+      </a>
     </div>
   </header>
 
   <!-- ==================== 1. الصفحة الرئيسية (MAIN PAGE - BASCOTA BRAND) ==================== -->
   <section id="homeView" class="max-w-xl mx-auto p-4 space-y-8">
     
-    <!-- بطاقة العرض الرئيسية (Hero Showcase) -->
+    <!-- بطاقة العرض الرئيسية -->
     <div class="cafe-card rounded-3xl overflow-hidden text-center pb-8 pt-6 px-5 space-y-5">
       <div class="w-44 h-44 mx-auto rounded-full flex items-center justify-center p-4" style="background-color: var(--bg-elevated); border: 1px solid var(--border-color);">
-        <!-- رسمة تارت بسكوتة المميزة -->
         <svg class="w-32 h-32" viewBox="0 0 120 120" fill="none">
           <circle cx="60" cy="60" r="46" fill="#E59A24" fill-opacity="0.15"/>
           <circle cx="60" cy="60" r="38" fill="#E59A24"/>
@@ -83,7 +93,7 @@
       </div>
     </div>
 
-    <!-- قسم مختارات بسكوتة (Signature Collection) -->
+    <!-- قسم مختارات بسكوتة -->
     <div class="space-y-4">
       <div class="text-center space-y-1">
         <h3 id="homeFeaturedTitle" class="text-sm font-extrabold tracking-[0.2em] uppercase">SIGNATURE PRODUCTS</h3>
@@ -93,7 +103,7 @@
       <div id="featuredGrid" class="grid grid-cols-2 gap-3"></div>
     </div>
 
-    <!-- قسم الهوية (THIS IS HOW WE LIVE) -->
+    <!-- قسم الهوية -->
     <div class="cafe-hero rounded-2xl p-6 text-center space-y-3">
       <p class="text-[11px] tracking-[0.25em] uppercase text-brand font-bold">THIS IS HOW WE LIVE</p>
       <p id="homeStoryText" class="text-xs opacity-80 leading-relaxed">
@@ -142,7 +152,7 @@
       </button>
     </div>
 
-    <!-- تصنيفات القائمة + زرار تغيير شكل العرض (كروت / سلايدز) -->
+    <!-- تصنيفات القائمة + زرار تغيير شكل العرض -->
     <div class="flex items-center justify-between gap-2">
       <div class="flex gap-2 overflow-x-auto pb-1 no-scrollbar">
         <button id="catAll" onclick="filterMenu('all', this)" class="cat-btn btn-dark px-4 py-2 rounded-xl text-xs whitespace-nowrap">الكل</button>
@@ -162,7 +172,7 @@
     <div id="menuGrid" class="grid grid-cols-1 gap-3"></div>
   </main>
 
-  <!-- شريط السلة السفلي (يظهر في كل الصفحات طالما السلة فيها أصناف) -->
+  <!-- شريط السلة السفلي -->
   <div id="cartBar" class="hidden fixed bottom-4 left-4 right-4 max-w-xl mx-auto cafe-hero p-3.5 rounded-2xl shadow-2xl flex justify-between items-center z-50">
     <div>
       <p class="text-[11px] opacity-75"><span id="selectedItemsLabel">الطلبات المختارة</span> (<span id="cartCount">0</span>)</p>
@@ -224,29 +234,38 @@
     </div>
   </div>
 
-  <!-- ==================== 3. لوحة التشغيل (الباريستا والنادل) ==================== -->
+  <!-- نافذة تسجيل الدخول العائمة (Modal) -->
+  <div id="loginModal" class="hidden fixed inset-0 bg-black/75 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+    <div class="cafe-card w-full max-w-sm rounded-2xl p-6 space-y-4">
+      <div class="flex justify-between items-center pb-3" style="border-bottom: 1px solid var(--border-color);">
+        <div>
+          <h3 id="loginModalTitle" class="text-base font-extrabold">تسجيل الدخول</h3>
+          <p id="loginModalSub" class="text-[11px] text-muted mt-0.5">بوابة فريق العمل والإدارة</p>
+        </div>
+        <button onclick="closeLoginModal()" class="text-muted p-1">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <input type="email" id="modalStaffEmail" placeholder="البريد الإلكتروني" class="cafe-input w-full rounded-xl p-3 text-xs">
+      <input type="password" id="modalStaffPassword" placeholder="كلمة المرور" class="cafe-input w-full rounded-xl p-3 text-xs">
+      <button id="modalLoginSubmitBtn" onclick="submitModalLogin()" class="btn-dark w-full py-3 rounded-xl text-xs">دخول</button>
+      <p id="modalLoginError" class="text-xs text-red-500 text-center hidden"></p>
+    </div>
+  </div>
+
+  <!-- ==================== 3. لوحة التشغيل (الباريستا والنادل - محمية للاستاف فقط) ==================== -->
   <section id="staffView" class="hidden max-w-4xl mx-auto p-4 space-y-6">
     
-    <!-- تسجيل الدخول -->
-    <div id="staffLoginBox" class="max-w-sm mx-auto cafe-card p-6 rounded-2xl space-y-4 mt-8">
-      <div class="text-center space-y-1">
-        <h2 class="text-lg font-extrabold">بوابة فريق عمل بسكوتة</h2>
-        <p class="text-xs text-muted">يرجى تسجيل الدخول للوصول إلى شاشة الطلبات</p>
-      </div>
-      <input type="email" id="staffEmail" placeholder="البريد الإلكتروني" class="cafe-input w-full rounded-xl p-3 text-xs">
-      <input type="password" id="staffPassword" placeholder="كلمة المرور" class="cafe-input w-full rounded-xl p-3 text-xs">
-      <button onclick="loginStaff()" class="btn-dark w-full py-3 rounded-xl text-xs">تسجيل الدخول</button>
-      <p id="loginError" class="text-xs text-red-500 text-center hidden"></p>
-    </div>
-
-    <!-- لوحة التحكم -->
-    <div id="staffDashboard" class="hidden space-y-6">
+    <div id="staffDashboard" class="space-y-6">
       <div class="flex justify-between items-center cafe-card px-4 py-3 rounded-xl">
-        <span class="text-xs font-bold text-olive flex items-center gap-2">
-          <span class="w-2 h-2 rounded-full" style="background-color: var(--accent-olive);"></span>
-          متصل بنظام بسكوتة اللحظي
-        </span>
-        <button onclick="logoutStaff()" class="text-xs bg-red-500/10 text-red-500 border border-red-500/20 px-3 py-1 rounded-lg font-bold">تسجيل خروج</button>
+        <div class="space-y-0.5">
+          <span class="text-xs font-bold text-olive flex items-center gap-2">
+            <span class="w-2 h-2 rounded-full" style="background-color: var(--accent-olive);"></span>
+            متصل بنظام بسكوتة اللحظي
+          </span>
+          <p id="loggedStaffEmail" class="text-[11px] text-muted font-mono"></p>
+        </div>
+        <button onclick="logoutStaff()" class="text-xs bg-red-500/10 text-red-500 border border-red-500/20 px-3 py-1.5 rounded-lg font-bold">تسجيل خروج</button>
       </div>
 
       <!-- إشعارات النادل -->
@@ -302,6 +321,21 @@
     const db = getFirestore(app);
     const auth = getAuth(app);
 
+    // ==================== قائمة صلاحيات الاستاف والأونر ====================
+    // ضيف إيميلات فريق العمل والأونر هنا (بحروف صغيرة)
+    const STAFF_EMAILS = [
+      "staff@bascota.net",
+      "barista@bascota.net",
+      "owner@cafe.com",
+      "abdallahadamyahoo@gmail.com"
+    ];
+
+    const OWNER_EMAILS = [
+      "owner@cafe.com",
+      "owner@bascota.net",
+      "abdallahadamyahoo@gmail.com"
+    ];
+
     // ==================== إدارة الثيم ====================
     function applyTheme(theme) {
       document.documentElement.setAttribute('data-theme', theme);
@@ -331,7 +365,14 @@
       ar: {
         navHome: "الرئيسية",
         navMenu: "Menu",
+        login: "دخول",
         ops: "التشغيل",
+        owner: "الإدارة",
+        loginModalTitle: "تسجيل الدخول",
+        loginModalSub: "بوابة فريق العمل والإدارة",
+        emailPlaceholder: "البريد الإلكتروني",
+        passPlaceholder: "كلمة المرور",
+        loginSubmit: "دخول",
         homeHeroTitle: "مخبوزات طازجة،<br/>تُصنع بكل حب يومياً",
         homeHeroDesc: "اكتشف تشكيلتنا المختارة من التارت، البسكويت الفاخر، والقهوة المختصة مباشرة إلى طاولتك.",
         homeFullMenuBtn: "FULL MENU — تصفح القائمة واطلب",
@@ -366,7 +407,14 @@
       en: {
         navHome: "Home",
         navMenu: "Menu",
+        login: "Login",
         ops: "Staff",
+        owner: "Admin",
+        loginModalTitle: "Sign In",
+        loginModalSub: "Staff & Management Portal",
+        emailPlaceholder: "Email Address",
+        passPlaceholder: "Password",
+        loginSubmit: "Sign In",
         homeHeroTitle: "Freshly Baked,<br/>Crafted With Love Daily",
         homeHeroDesc: "Explore our curated selection of artisan tarts, signature biscuits, and specialty coffee straight to your table.",
         homeFullMenuBtn: "FULL MENU — ORDER NOW",
@@ -408,18 +456,26 @@
     let cart = [];
     let selectedItem = null;
     let lastOrderTime = 0;
+    let listenersStarted = false;
 
-    // ==================== التنقل بين الصفحات (Main / Menu / Staff) ====================
+    // ==================== التنقل بين الصفحات ====================
     window.switchPage = (page) => {
+      // حماية صفحة الاستاف من الدخول اليدوي لو مش مسجل ضمن الاستاف
+      if (page === 'staff') {
+        const user = auth.currentUser;
+        if (!user || !STAFF_EMAILS.includes(user.email.toLowerCase())) {
+          openLoginModal();
+          return;
+        }
+      }
+
       currentPage = page;
       document.getElementById('homeView').classList.toggle('hidden', page !== 'home');
       document.getElementById('menuView').classList.toggle('hidden', page !== 'menu');
       document.getElementById('staffView').classList.toggle('hidden', page !== 'staff');
 
-      // تحديث شكل أزرار الهيدر
-      document.getElementById('navHomeBtn').className = page === 'home' ? 'btn-dark text-[11px] px-3 py-1.5 rounded-lg' : 'btn-outline text-[11px] font-bold px-3 py-1.5 rounded-lg';
-      document.getElementById('navMenuBtn').className = page === 'menu' ? 'btn-dark text-[11px] px-3 py-1.5 rounded-lg' : 'btn-outline text-[11px] font-bold px-3 py-1.5 rounded-lg';
-      document.getElementById('modeSwitchBtn').className = page === 'staff' ? 'btn-brand text-[11px] px-2.5 py-1.5 rounded-lg' : 'btn-outline text-[11px] font-bold px-2.5 py-1.5 rounded-lg';
+      document.getElementById('navHomeBtn').className = page === 'home' ? 'btn-dark text-[11px] px-2.5 py-1.5 rounded-lg' : 'btn-outline text-[11px] font-bold px-2.5 py-1.5 rounded-lg';
+      document.getElementById('navMenuBtn').className = page === 'menu' ? 'btn-dark text-[11px] px-2.5 py-1.5 rounded-lg' : 'btn-outline text-[11px] font-bold px-2.5 py-1.5 rounded-lg';
 
       window.scrollTo({ top: 0, behavior: 'smooth' });
     };
@@ -453,7 +509,15 @@
 
       document.getElementById('navHomeBtn').textContent = t.navHome;
       document.getElementById('navMenuBtn').textContent = t.navMenu;
+      document.getElementById('loginHeaderBtn').textContent = t.login;
       document.getElementById('modeSwitchBtn').textContent = t.ops;
+      document.getElementById('ownerHeaderBtn').textContent = t.owner;
+
+      document.getElementById('loginModalTitle').textContent = t.loginModalTitle;
+      document.getElementById('loginModalSub').textContent = t.loginModalSub;
+      document.getElementById('modalStaffEmail').placeholder = t.emailPlaceholder;
+      document.getElementById('modalStaffPassword').placeholder = t.passPlaceholder;
+      document.getElementById('modalLoginSubmitBtn').textContent = t.loginSubmit;
 
       document.getElementById('homeHeroTitle').innerHTML = t.homeHeroTitle;
       document.getElementById('homeHeroDesc').textContent = t.homeHeroDesc;
@@ -489,7 +553,6 @@
       filterMenu(currentCat);
     }
 
-    // رسم المختارات في الصفحة الرئيسية
     function renderFeaturedHome() {
       const t = I18N[currentLang];
       const featured = MENU_ITEMS.filter(i => i.featured);
@@ -514,7 +577,6 @@
     const tableParam = parseInt(urlParams.get('table'));
     if (tableParam && tableParam >= 1 && tableParam <= 50) {
       setTable(tableParam);
-      // لو الزبون عمل سكان لـ QR طاولة، يفتحله صفحة المنيو مباشرة أو يقدر يتصفح الرئيسية
     } else {
       document.getElementById('tableSelectorBox').classList.remove('hidden');
     }
@@ -533,7 +595,7 @@
       else alert(currentLang === 'ar' ? "يرجى إدخال رقم طاولة صحيح من 1 إلى 50" : "Please enter a valid table number (1 - 50)");
     };
 
-    // ==================== رسم المنيو (كروت أو قائمة) ====================
+    // ==================== رسم المنيو ====================
     window.filterMenu = (cat, btnEl = null) => {
       currentCat = cat;
       if (btnEl) {
@@ -588,7 +650,6 @@
       document.getElementById('modalItemName').textContent = selectedItem.name[currentLang];
       document.getElementById('modalItemPrice').textContent = `${selectedItem.price} ${t.currency}`;
       document.getElementById('modalNotes').value = '';
-      // إظهار خيار السكر للمشروبات فقط وإخفاؤه عن المخبوزات
       document.getElementById('sugarOptionBox').classList.toggle('hidden', selectedItem.cat === 'bakery');
       document.getElementById('itemModal').classList.remove('hidden');
     };
@@ -682,34 +743,77 @@
       }
     };
 
-    // ==================== لوحة الاستاف ====================
-    window.loginStaff = async () => {
-      const email = document.getElementById('staffEmail').value.trim();
-      const pass = document.getElementById('staffPassword').value;
-      const errBox = document.getElementById('loginError');
+    // ==================== تسجيل الدخول والتحقق من الصلاحيات ====================
+    window.openLoginModal = () => {
+      document.getElementById('modalLoginError').classList.add('hidden');
+      document.getElementById('loginModal').classList.remove('hidden');
+    };
+    window.closeLoginModal = () => document.getElementById('loginModal').classList.add('hidden');
+
+    window.submitModalLogin = async () => {
+      const email = document.getElementById('modalStaffEmail').value.trim();
+      const pass = document.getElementById('modalStaffPassword').value;
+      const errBox = document.getElementById('modalLoginError');
+      const btn = document.getElementById('modalLoginSubmitBtn');
+
+      btn.disabled = true;
       try {
         await signInWithEmailAndPassword(auth, email, pass);
         errBox.classList.add('hidden');
+        closeLoginModal();
       } catch (e) {
-        errBox.textContent = "بيانات الدخول غير صحيحة";
+        errBox.textContent = currentLang === 'ar' ? "البريد الإلكتروني أو كلمة المرور غير صحيحة" : "Invalid email or password";
         errBox.classList.remove('hidden');
+      } finally {
+        btn.disabled = false;
       }
     };
 
-    window.logoutStaff = () => signOut(auth);
+    window.logoutStaff = async () => {
+      await signOut(auth);
+      switchPage('home');
+      alert(currentLang === 'ar' ? "تم تسجيل الخروج" : "Signed out");
+    };
 
     onAuthStateChanged(auth, (user) => {
+      const loginBtn = document.getElementById('loginHeaderBtn');
+      const staffBtn = document.getElementById('modeSwitchBtn');
+      const ownerBtn = document.getElementById('ownerHeaderBtn');
+
       if (user) {
-        document.getElementById('staffLoginBox').classList.add('hidden');
-        document.getElementById('staffDashboard').classList.remove('hidden');
-        listenToOrders();
-        listenToCalls();
+        const email = user.email.toLowerCase();
+        const isStaff = STAFF_EMAILS.includes(email);
+        const isOwner = OWNER_EMAILS.includes(email);
+
+        loginBtn.classList.add('hidden');
+        document.getElementById('loggedStaffEmail').textContent = user.email;
+
+        if (isStaff) {
+          staffBtn.classList.remove('hidden');
+          if (!listenersStarted) {
+            listenersStarted = true;
+            listenToOrders();
+            listenToCalls();
+          }
+        } else {
+          staffBtn.classList.add('hidden');
+          if (currentPage === 'staff') switchPage('home');
+        }
+
+        if (isOwner) {
+          ownerBtn.classList.remove('hidden');
+        } else {
+          ownerBtn.classList.add('hidden');
+        }
       } else {
-        document.getElementById('staffLoginBox').classList.remove('hidden');
-        document.getElementById('staffDashboard').classList.add('hidden');
+        loginBtn.classList.remove('hidden');
+        staffBtn.classList.add('hidden');
+        ownerBtn.classList.add('hidden');
+        if (currentPage === 'staff') switchPage('home');
       }
     });
 
+    // ==================== شاشة التشغيل الحية للاستاف ====================
     let initialLoad = true;
     function listenToOrders() {
       const q = query(collection(db, "orders"), orderBy("createdAt", "desc"));
