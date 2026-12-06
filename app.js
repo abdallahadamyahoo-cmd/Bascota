@@ -1,4 +1,3 @@
-// app.js - التحكم في الأنيميشن والتفاعلات البصرية فقط
 document.addEventListener("DOMContentLoaded", () => {
   initToastSystem();
   animateCards("#menuGrid");
@@ -54,3 +53,21 @@ function observeDynamicChanges() {
     }).observe(cartCount, { childList: true, characterData: true, subtree: true });
   }
 }
+
+// 4. فتح وقفل الـ 3 شرط والقائمة الجانبية
+window.toggleDrawer = () => {
+  const btn = document.getElementById("hamburgerBtn");
+  const drawer = document.getElementById("sideDrawer");
+  const backdrop = document.getElementById("sideDrawerBackdrop");
+  if (!btn || !drawer || !backdrop) return;
+
+  const isArabic = document.documentElement.dir === "rtl";
+  drawer.classList.toggle("right-0", isArabic);
+  drawer.classList.toggle("left-0", !isArabic);
+
+  const willOpen = drawer.classList.contains("is-closed");
+  btn.classList.toggle("is-open", willOpen);
+  drawer.classList.toggle("is-closed", !willOpen);
+  drawer.classList.toggle("is-open", willOpen);
+  backdrop.classList.toggle("hidden", !willOpen);
+};
