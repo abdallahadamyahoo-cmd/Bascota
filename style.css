@@ -199,7 +199,8 @@ button:active {
   transform: translateX(-50%) translateY(0);
   opacity: 1;
 }
-/* ==================== أنيميشن الـ 3 شرط (Hamburger to X) والقائمة الجانبية ==================== */
+
+/* ==================== أنيميشن الـ 3 شرط والقائمة الجانبية ==================== */
 .hamburger-box {
   width: 20px;
   height: 14px;
@@ -219,7 +220,6 @@ button:active {
   transform-origin: center;
 }
 
-/* لما القائمة تفتح (تحويل الـ 3 شرط لـ X) */
 .hamburger-btn.is-open .hamburger-line:nth-child(1) {
   transform: translateY(6px) rotate(45deg);
 }
@@ -233,7 +233,6 @@ button:active {
   transform: translateY(-6px) rotate(-45deg);
 }
 
-/* حركة سحب القائمة الجانبية بنعومة */
 .drawer-panel {
   transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.35s;
 }
