@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>اتكلم مع Ethan</title>
+  <style>
+    body {
+      font-family: sans-serif;
+      background: #111;
+      color: #fff;
+      text-align: center;
+      padding: 30px 15px;
+    }
+    button {
+      background: #6b46c1;
+      color: white;
+      border: none;
+      padding: 18px 36px;
+      font-size: 20px;
+      border-radius: 50px;
+      cursor: pointer;
+      margin-top: 20px;
+    }
+    button:active { background: #553c9a; }
+    #log {
+      margin-top: 25px;
+      font-size: 16px;
+      line-height: 1.8;
+      color: #cbd5e0;
+    }
+  </style>
+</head>
+<body>
+
+  <h2>كلم Ethan بصوتك 🎙️</h2>
+  <p>دوس على الزرار واتكلم بالإنجليزي</p>
+
+  <button id="micBtn" onclick="startTalking()">اضغط واتكلم</button>
+  <div id="log">جاهز...</div>
+
+  <script>
+    const apiKey = "7nK6nupwzpcyTjN4RTC875b3Ee5A1tZ1RB9VPaBHKogN49D9LGamJQQJ99CLACfhMk5XJ3w3AAAAACOGk5Oh";
+    const endpoint = "https://abdallahadamyahoo-8479-resource.cognitiveservices.azure.com/tts/cognitiveservices/v1";
+
+    const log = document.getElementById("log");
+    const micBtn = document.getElementById("micBtn");
+
+    function startTalking() {
+      const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if (!SpeechRecognition) {
+        log.innerText = "المتصفح مش بيدعم المايك، افتحه من Google Chrome.";
+        return;
+      }
+
+      const recognition = new SpeechRecognition();
+      recognition.lang = "en-GB"; // عشان يناسب صوت Ethan البريطاني
+      recognition.interimResults = false;
+
+      micBtn.innerText = "باسمعك... 👂";
+      log.innerText = "اتكلم دلوقتي...";
+
+      recognition.start();
+
+      recognition.onresult = async (event) => {
+        const userText = event.results[0][0].transcript;
+        micBtn.innerText = "اضغط واتكلم";
+        log.innerHTML = `<b>إنت قلت:</b> ${userText}<br>جاري الرد بصوت Ethan...`;
+
+        // هنا الرد اللي هينطقه Ethan
+        const replyText = `You said: ${userText}. I can hear you loud and clear!`;
+        await speakWithAzure(replyText);
+      };
+
+      recognition.onerror = (e) => {
+        micBtn.innerText = "اضغط واتكلم";
+        log.innerText = "مشكلة في المايك: " + e.error;
+      };
+    }
+
+    async function speakWithAzure(text) {
+      const ssml = `<speak version='1.0' xml:lang='en-GB'>
+        <voice xml:lang='en-GB' name='en-GB-EthanNeural'>${text}</voice>
+      </speak>`;
+
+      try {
+        const res = await fetch(endpoint, {
+          method: "POST",
+          headers: {
+            "Ocp-Apim-Subscription-Key": apiKey,
+            "Content-Type": "application/ssml+xml",
+            "X-Microsoft-OutputFormat": "audio-16khz-128kbitrate-mono-mp3"
+          },
+          body: ssml
+        });
+
+        if (!res.ok) {
+          throw new Error(`HTTP ${res.status}`);
+        }
+
+        const blob = await res.blob();
+        const url = URL.createObjectURL(blob);
+        const audio = new Audio(url);
+        audio.play();
+        log.innerHTML += `<br><b>Ethan رد عليك! 🔊</b>`;
+      } catch (err) {
+        log.innerHTML += `<br><span style="color:#fc8181;">إيرور من Azure: ${err.message}</span>`;
+      }
+    }
+  </script>
+</body>
+</html>
